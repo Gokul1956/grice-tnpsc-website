@@ -1,4 +1,4 @@
-import { PhoneCall, Mail, MapPin, Clock, MessageCircle, ClipboardList } from 'lucide-react';
+import { PhoneCall, Mail, MapPin, Clock, MessageCircle } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import { INSTITUTE } from '../data/institute';
 
@@ -10,7 +10,7 @@ const QUICK_LINKS = [
   { href: '#contact', label: 'Request Callback' },
 ];
 
-export default function Footer({ savedCount, onOpenDrawer }) {
+export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
@@ -45,16 +45,6 @@ export default function Footer({ savedCount, onOpenDrawer }) {
                   </a>
                 </li>
               ))}
-              <li>
-                <button
-                  type="button"
-                  onClick={onOpenDrawer}
-                  className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-slate-300 transition-colors hover:text-[#F6D678]"
-                >
-                  <ClipboardList className="h-3.5 w-3.5 text-[#D4A017]" />
-                  <span>Saved Callbacks ({savedCount})</span>
-                </button>
-              </li>
             </ul>
           </div>
 

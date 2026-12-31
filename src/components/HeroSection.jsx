@@ -178,7 +178,7 @@ export default function HeroSection({ onRequestCallback, onQuickSubmit }) {
                         Thank you, {submittedRecord.name}!
                       </p>
                       <p className="mt-1 text-xs leading-relaxed text-emerald-800">
-                        Your callback request for <strong>{submittedRecord.course}</strong> has been saved.
+                        Your callback request for <strong>{submittedRecord.course}</strong> is ready. Send it on WhatsApp below for a quick callback.
                       </p>
                     </div>
                   </div>

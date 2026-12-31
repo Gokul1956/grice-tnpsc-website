@@ -7,7 +7,6 @@ import {
   Clock,
   CheckCircle2,
   AlertCircle,
-  ClipboardList,
   RotateCcw,
 } from 'lucide-react';
 import {
@@ -22,9 +21,7 @@ import {
 export default function CallbackFormSection({
   preselectedCourse,
   selectionSignal,
-  savedCount,
   onSaveRequest,
-  onOpenDrawer,
 }) {
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
@@ -195,26 +192,6 @@ export default function CallbackFormSection({
                 </div>
               </div>
             </div>
-
-            {/* Admin Drawer Toggle */}
-            <div className="mt-5">
-              <button
-                type="button"
-                onClick={onOpenDrawer}
-                className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-[#DCE5F0] bg-white px-4 py-3 text-left shadow-sm transition-all hover:border-[#0F2A4A]/40 hover:bg-[#F4F7FB]"
-              >
-                <span className="inline-flex items-center gap-2.5 text-sm font-bold text-[#0F2A4A]">
-                  <ClipboardList className="h-4 w-4 text-[#D4A017]" />
-                  <span>Recent Callback Requests</span>
-                </span>
-                <span className="inline-flex min-w-[2rem] items-center justify-center rounded-full bg-[#0F2A4A] px-2 py-0.5 text-xs font-extrabold text-white">
-                  {savedCount}
-                </span>
-              </button>
-              <p className="mt-1.5 text-xs text-[#5B7088]">
-                Local admin panel storing submissions saved in this browser.
-              </p>
-            </div>
           </div>
 
           {/* Right Main Form */}
@@ -246,9 +223,9 @@ export default function CallbackFormSection({
                           Callback Request Received!
                         </h4>
                         <p className="mt-1 text-sm leading-relaxed text-emerald-900">
-                          Thank you, <strong>{submittedRecord.name}</strong>. Your enquiry has been
-                          saved locally and you can instantly send these exact details to our
-                          WhatsApp desk below.
+                          Thank you, <strong>{submittedRecord.name}</strong>. Click the button below
+                          to send these exact details directly to our WhatsApp desk for a quick
+                          callback.
                         </p>
                       </div>
                     </div>
@@ -304,16 +281,6 @@ export default function CallbackFormSection({
                     >
                       <RotateCcw className="h-4 w-4" />
                       <span>New Request</span>
-                    </button>
-                  </div>
-
-                  <div className="text-center">
-                    <button
-                      type="button"
-                      onClick={onOpenDrawer}
-                      className="cursor-pointer text-xs font-bold text-[#0F2A4A] underline decoration-[#D4A017] underline-offset-4 hover:text-[#173A63]"
-                    >
-                      View in Recent Callback Requests ({savedCount})
                     </button>
                   </div>
                 </div>

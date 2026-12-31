@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import CoursesSection from './components/CoursesSection';
@@ -11,11 +11,35 @@ import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import { COURSES, loadSavedRequests, saveRequests } from './data/institute';
 
+function shouldOpenAdminDrawer() {
+  if (typeof window === 'undefined') return false;
+  const params = new URLSearchParams(window.location.search);
+  return params.get('admin') === '1' || window.location.hash === '#admin';
+}
+
 export default function App() {
   const [savedRequests, setSavedRequests] = useState(() => loadSavedRequests());
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(() => shouldOpenAdminDrawer());
   const [preselectedCourse, setPreselectedCourse] = useState(COURSES[0].value);
   const [selectionSignal, setSelectionSignal] = useState(0);
+
+  // Admin-only drawer trigger via ?admin=1 or #admin (hidden from public UI)
+  useEffect(() => {
+    const handleHashChange = () => {
+      if (shouldOpenAdminDrawer()) {
+        setDrawerOpen(true);
+      }
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  const handleCloseDrawer = useCallback(() => {
+    setDrawerOpen(false);
+    if (window.location.hash === '#admin') {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  }, []);
 
   const scrollToCallbackForm = useCallback((courseValue) => {
     if (courseValue) {
@@ -71,18 +95,16 @@ export default function App() {
         <CallbackFormSection
           preselectedCourse={preselectedCourse}
           selectionSignal={selectionSignal}
-          savedCount={savedRequests.length}
           onSaveRequest={handleSaveRequest}
-          onOpenDrawer={() => setDrawerOpen(true)}
         />
       </main>
 
-      <Footer savedCount={savedRequests.length} onOpenDrawer={() => setDrawerOpen(true)} />
+      <Footer />
       <FloatingWhatsApp />
 
       <RequestsDrawer
         open={drawerOpen}
-        onClose={() => setDrawerOpen(false)}
+        onClose={handleCloseDrawer}
         requests={savedRequests}
         onDelete={handleDeleteRequest}
         onClearAll={handleClearAllRequests}
